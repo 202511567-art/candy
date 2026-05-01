@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Tajawal', sans-serif;
+    background: linear-gradient(135deg, #FF6FB0 0%, #FFD700 25%, #FF6FB0 50%, #7EE8FA 75%, #FF6FB0 100%);
+    background-size: 400% 400%;
+    animation: bgShift 8s ease infinite;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+  @keyframes bgShift {
+    0%{background-position:0% 50%}
+    50%{background-position:100% 50%}
+    100%{background-position:0% 50%}
+  }
+  .candy-bg {
+    position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+    pointer-events: none; z-index: 0; overflow: hidden;
+  }
+  .candy-bg span {
+    position: absolute; font-size: 2rem; animation: floatCandy 6s ease-in-out infinite;
+    opacity: 0.25;
+  }
+  @keyframes floatCandy {
+    0%,100%{transform:translateY(0) rotate(0deg);}
+    50%{transform:translateY(-20px) rotate(20deg);}
+  }
+  .wrapper {
+    position: relative; z-index: 1;
+    max-width: 480px; margin: 0 auto; padding: 0 0 40px;
+  }
+
+  /* HEADER */
+  .header {
+    background: linear-gradient(135deg, #FF3D9A, #FF8C00);
+    padding: 28px 20px 20px;
+    text-align: center;
+    border-bottom-left-radius: 40px;
+    border-bottom-right-radius: 40px;
+    box-shadow: 0 8px 30px rgba(255,60,150,0.4);
+  }
+  .header .logo { font-size: 3.5rem; margin-bottom: 4px; }
+  .header h1 {
+    color: #fff; font-size: 1.9rem; font-weight: 900;
+    text-shadow: 2px 2px 0 rgba(0,0,0,0.2);
+  }
+  .header p { color: rgba(255,255,255,0.9); font-size: 0.95rem; margin-top: 4px; }
+
+  /* PRODUCTS */
+  .section-title {
+    text-align: center; margin: 28px 16px 16px;
+    font-size: 1.3rem; font-weight: 900; color: #fff;
+    text-shadow: 1px 1px 4px rgba(0,0,0,0.3);
+  }
+
+  .products { display: flex; flex-direction: column; gap: 16px; padding: 0 16px; }
+
+  .product-card {
+    background: #fff;
+    border-radius: 24px;
+    padding: 20px;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 6px 24px rgba(0,0,0,0.15);
+  }
+  .product-card::before {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0; height: 8px;
+  }
+  .card-pink::before { background: linear-gradient(90deg, #FF3D9A, #FF8C00, #FFD700); }
+  .card-blue::before { background: linear-gradient(90deg, #7EE8FA, #A855F7, #FF6FB0); }
+
+  .badge {
+    display: inline-block;
+    padding: 5px 14px; border-radius: 20px;
+    font-size: 1.1rem; font-weight: 900; color: #fff;
+    margin-bottom: 10px;
+  }
+  .badge-pink { background: linear-gradient(90deg, #FF3D9A, #FF8C00); }
+  .badge-blue { background: linear-gradient(90deg, #7EE8FA, #A855F7); color: #fff; }
+
+  .product-card h2 {
+    font-size: 1.3rem; font-weight: 900; color: #1a1a1a;
+    margin-bottom: 6px;
+  }
+  .product-card .price {
+    font-size: 2rem; font-weight: 900;
+    background: linear-gradient(90deg, #FF3D9A, #FF8C00);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  }
+  .card-blue .price {
+    background: linear-gradient(90deg, #A855F7, #7EE8FA);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  }
+  .product-card .desc { font-size: 0.9rem; color: #555; margin: 8px 0 14px; line-height: 1.6; }
+  .sweets-list {
+    display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 16px;
+  }
+  .sweet-tag {
+    background: #FFF0F7; color: #C0196E;
+    border: 1.5px solid #FFB3D9;
+    padding: 4px 10px; border-radius: 12px; font-size: 0.82rem; font-weight: 700;
+  }
+  .card-blue .sweet-tag {
+    background: #F3EEFF; color: #7C3AED; border-color: #C4B5FD;
+  }
+  .btn-book {
+    width: 100%; padding: 14px;
+    border: none; border-radius: 16px; cursor: pointer;
+    font-family: 'Tajawal', sans-serif;
+    font-size: 1.1rem; font-weight: 900; color: #fff;
+    transition: transform 0.15s, box-shadow 0.15s;
+  }
+  .btn-book-pink { background: linear-gradient(90deg, #FF3D9A, #FF8C00); box-shadow: 0 4px 16px rgba(255,60,150,0.4); }
+  .btn-book-blue { background: linear-gradient(90deg, #A855F7, #7EE8FA); box-shadow: 0 4px 16px rgba(168,85,247,0.4); }
+  .btn-book:hover { transform: translateY(-2px); }
+  .btn-book:active { transform: scale(0.97); }
+
+  /* INFO */
+  .info-section {
+    margin: 24px 16px 0; background: #fff;
+    border-radius: 24px; padding: 20px;
+    box-shadow: 0 6px 24px rgba(0,0,0,0.1);
+  }
+  .info-section h3 { font-size: 1.1rem; font-weight: 900; color: #FF3D9A; margin-bottom: 14px; text-align: center; }
+  .info-row {
+    display: flex; align-items: flex-start; gap: 10px;
+    margin-bottom: 10px; font-size: 0.92rem; color: #333; line-height: 1.5;
+  }
+  .info-icon { font-size: 1.2rem; flex-shrink: 0; }
+
+  /* MODAL */
+  .modal-overlay {
+    display: none; position: fixed; inset: 0; z-index: 100;
+    background: rgba(0,0,0,0.5); align-items: center; justify-content: center;
+    padding: 16px;
+  }
+  .modal-overlay.active { display: flex; }
+  .modal {
+    background: #fff; border-radius: 28px; padding: 24px;
+    width: 100%; max-width: 420px; max-height: 90vh; overflow-y: auto;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+    animation: popIn 0.3s ease;
+  }
+  @keyframes popIn {
+    from{transform:scale(0.8);opacity:0;}
+    to{transform:scale(1);opacity:1;}
+  }
+  .modal-header {
+    text-align: center; margin-bottom: 20px; padding-bottom: 16px;
+    border-bottom: 2px dashed #FFB3D9;
+  }
+  .modal-header .modal-emoji { font-size: 2.5rem; }
+  .modal-header h2 { font-size: 1.3rem; font-weight: 900; color: #FF3D9A; margin-top: 6px; }
+  .modal-header p { font-size: 0.85rem; color: #888; }
+
+  .form-group { margin-bottom: 14px; }
+  .form-group label {
+    display: block; font-size: 0.88rem; font-weight: 700; color: #555;
+    margin-bottom: 6px;
+  }
+  .form-group input, .form-group select {
+    width: 100%; padding: 11px 14px;
+    border: 2px solid #FFB3D9; border-radius: 12px;
+    font-family: 'Tajawal', sans-serif; font-size: 0.95rem; color: #1a1a1a;
+    background: #FFF7FC; outline: none; transition: border-color 0.2s;
+  }
+  .form-group input:focus, .form-group select:focus { border-color: #FF3D9A; }
+
+  .color-options { display: flex; gap: 10px; }
+  .color-opt {
+    flex: 1; padding: 10px; border-radius: 12px;
+    border: 2px solid #eee; cursor: pointer; text-align: center;
+    font-size: 0.9rem; font-weight: 700; transition: all 0.2s;
+    background: #f9f9f9;
+  }
+  .color-opt.white-opt { color: #555; }
+  .color-opt.pink-opt { color: #C0196E; }
+  .color-opt.selected { border-color: #FF3D9A; background: #FFF0F7; }
+
+  .qty-row { display: flex; align-items: center; justify-content: center; gap: 16px; }
+  .qty-btn {
+    width: 38px; height: 38px; border-radius: 50%;
+    border: none; font-size: 1.4rem; font-weight: 900; cursor: pointer;
+    background: linear-gradient(135deg, #FF3D9A, #FF8C00); color: #fff;
+    display: flex; align-items: center; justify-content: center;
+    transition: transform 0.1s;
+  }
+  .qty-btn:active { transform: scale(0.9); }
+  .qty-display {
+    font-size: 1.8rem; font-weight: 900; min-width: 40px; text-align: center;
+    background: linear-gradient(90deg, #FF3D9A, #FF8C00);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  }
+
+  .modal-footer { display: flex; gap: 10px; margin-top: 20px; }
+  .btn-cancel {
+    flex: 1; padding: 13px; border: 2px solid #eee; border-radius: 14px;
+    background: #fff; font-family: 'Tajawal', sans-serif;
+    font-size: 1rem; font-weight: 700; color: #888; cursor: pointer;
+  }
+  .btn-confirm {
+    flex: 2; padding: 13px; border: none; border-radius: 14px;
+    background: linear-gradient(90deg, #FF3D9A, #FF8C00);
+    font-family: 'Tajawal', sans-serif;
+    font-size: 1rem; font-weight: 900; color: #fff; cursor: pointer;
+    box-shadow: 0 4px 14px rgba(255,60,150,0.4);
+    transition: transform 0.15s;
+  }
+  .btn-confirm:hover { transform: translateY(-2px); }
+
+  /* SUCCESS */
+  .success-screen {
+    display: none; text-align: center; padding: 20px 0;
+  }
+  .success-screen.active { display: block; }
+  .success-screen .big-emoji { font-size: 4rem; }
+  .success-screen h2 { font-size: 1.4rem; font-weight: 900; color: #FF3D9A; margin: 12px 0 8px; }
+  .success-screen p { font-size: 0.9rem; color: #666; line-height: 1.6; }
+  .success-details {
+    background: #FFF7FC; border: 2px dashed #FFB3D9;
+    border-radius: 16px; padding: 16px; margin: 16px 0;
+    text-align: right; font-size: 0.9rem; line-height: 2;
+  }
+  .success-details strong { color: #FF3D9A; }
+</style>
+</head>
+<body>
+
+<div class="candy-bg">
+  <span style="top:5%;left:5%;animation-delay:0s">🍭</span>
+  <span style="top:15%;left:80%;animation-delay:1s">🍬</span>
+  <span style="top:35%;left:10%;animation-delay:2s">🎀</span>
+  <span style="top:55%;left:85%;animation-delay:0.5s">🍭</span>
+  <span style="top:70%;left:20%;animation-delay:1.5s">🌈</span>
+  <span style="top:80%;left:70%;animation-delay:2.5s">🍬</span>
+  <span style="top:90%;left:40%;animation-delay:3s">🎁</span>
+</div>
+
+<div class="wrapper">
+  <!-- HEADER -->
+  <div class="header">
+    <div class="logo">🍭🍬🎉</div>
+    <h1>حلويات محمد</h1>
+    <p>حلويات زاكية للأطفال مع لعبة مفاجأة!</p>
+  </div>
+
+  <!-- PRODUCTS -->
+  <div class="section-title">🛍️ منتجاتنا</div>
+  <div class="products">
+
+    <!-- Product 1 -->
+    <div class="product-card card-pink">
+      <div class="badge badge-pink">⭐ الأكثر مبيعاً</div>
+      <h2>الكيس الكبير 🎁</h2>
+      <div class="price">10 دراهم</div>
+      <p class="desc">يحتوي على 8 أنواع من الحلويات الزاكية + لعبة مفاجأة بسيطة للأطفال!</p>
+      <div class="sweets-list">
+        <span class="sweet-tag">🍭 مصاصة</span>
+        <span class="sweet-tag">🍬 علكة</span>
+        <span class="sweet-tag">🌈 حلوى هلام</span>
+        <span class="sweet-tag">🍫 شوكولاتة</span>
+        <span class="sweet-tag">🎀 حلوى تفاح</span>
+        <span class="sweet-tag">🍋 حامض</span>
+        <span class="sweet-tag">🍓 فراولة</span>
+        <span class="sweet-tag">🍑 خوخ</span>
+      </div>
+      <button class="btn-book btn-book-pink" onclick="openModal('big')">🎉 Book Now</button>
+    </div>
+
+    <!-- Product 2 -->
+    <div class="product-card card-blue">
+      <div class="badge badge-blue">💜 اقتصادي</div>
+      <h2>الكيس الصغير 🛍️</h2>
+      <div class="price">5 دراهم</div>
+      <p class="desc">يحتوي على 5 أنواع من الحلويات الزاكية + لعبة مفاجأة بسيطة للأطفال!</p>
+      <div class="sweets-list">
+        <span class="sweet-tag">🍭 مصاصة</span>
+        <span class="sweet-tag">🍬 علكة</span>
+        <span class="sweet-tag">🌈 حلوى هلام</span>
+        <span class="sweet-tag">🍫 شوكولاتة</span>
+        <span class="sweet-tag">🍓 فراولة</span>
+      </div>
+      <button class="btn-book btn-book-blue" onclick="openModal('small')">🎉 Book Now</button>
+    </div>
+  </div>
+
+  <!-- INFO -->
+  <div class="info-section">
+    <h3>📍 معلومات الاستلام والتواصل</h3>
+    <div class="info-row"><span class="info-icon">📍</span><span>العين المرخانية، شارع 23 (الاستلام من منزل صاحب المشروع)</span></div>
+    <div class="info-row"><span class="info-icon">🗓️</span><span>أيام العمل: الجمعة، السبت، الأحد</span></div>
+    <div class="info-row"><span class="info-icon">⏰</span><span>من الساعة 1:00 ظهراً حتى 5:00 عصراً</span></div>
+    <div class="info-row"><span class="info-icon">👤</span><span>محمد عبدالله حج ابراهيم</span></div>
+    <div class="info-row"><span class="info-icon">📞</span><span>0544756161</span></div>
+  </div>
+</div>
+
+<!-- MODAL -->
+<div class="modal-overlay" id="modalOverlay" onclick="handleOverlayClick(event)">
+  <div class="modal" id="modalBox">
+
+    <!-- Form -->
+    <div id="formView">
+      <div class="modal-header">
+        <div class="modal-emoji">🎀</div>
+        <h2 id="modalTitle">احجز الكيس الكبير</h2>
+        <p id="modalSubtitle">يرجى تعبئة بياناتك لإتمام الحجز</p>
+      </div>
+
+      <div class="form-group">
+        <label>👤 اسم العميل</label>
+        <input type="text" id="clientName" placeholder="أدخل اسمك الكامل" />
+      </div>
+      <div class="form-group">
+        <label>📞 رقم الهاتف</label>
+        <input type="tel" id="clientPhone" placeholder="05XXXXXXXX" />
+      </div>
+      <div class="form-group">
+        <label>📅 موعد الاستلام (الجمعة / السبت / الأحد - 1:00 ظهراً إلى 5:00 عصراً)</label>
+        <input type="datetime-local" id="pickupDate" />
+      </div>
+
+      <div class="form-group">
+        <label>🛍️ لون الكيس</label>
+        <div class="color-options">
+          <div class="color-opt white-opt selected" id="colorWhite" onclick="selectColor('white')">⬜ أبيض</div>
+          <div class="color-opt pink-opt" id="colorPink" onclick="selectColor('pink')">🌸 وردي</div>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label>📦 الكمية (1 - 5)</label>
+        <div class="qty-row">
+          <button class="qty-btn" onclick="changeQty(-1)">−</button>
+          <div class="qty-display" id="qtyDisplay">1</div>
+          <button class="qty-btn" onclick="changeQty(1)">+</button>
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <button class="btn-cancel" onclick="closeModal()">إلغاء</button>
+        <button class="btn-confirm" onclick="confirmBooking()">✅ تأكيد الحجز</button>
+      </div>
+    </div>
+
+    <!-- Success -->
+    <div class="success-screen" id="successView">
+      <div class="big-emoji">🎉</div>
+      <h2>تم الحجز بنجاح!</h2>
+      <p>شكراً لك! سنتواصل معك قريباً لتأكيد موعد الاستلام.</p>
+      <div class="success-details" id="successDetails"></div>
+      <p style="font-size:0.85rem;color:#aaa;">للتواصل: 0544756161<br>محمد عبدالله حج ابراهيم</p>
+      <button class="btn-confirm" style="width:100%;margin-top:16px;" onclick="closeModal()">🏠 العودة للرئيسية</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  let selectedProduct = 'big';
+  let selectedColor = 'white';
+  let qty = 1;
+
+  function openModal(product) {
+    selectedProduct = product;
+    qty = 1;
+    selectedColor = 'white';
+    document.getElementById('qtyDisplay').textContent = '1';
+    document.getElementById('clientName').value = '';
+    document.getElementById('clientPhone').value = '';
+    document.getElementById('pickupDate').value = '';
+    selectColor('white');
+    document.getElementById('formView').style.display = 'block';
+    document.getElementById('successView').className = 'success-screen';
+    if(product === 'big') {
+      document.getElementById('modalTitle').textContent = 'احجز الكيس الكبير 🎁';
+      document.getElementById('modalSubtitle').textContent = '10 دراهم - 8 أنواع حلوى + لعبة';
+    } else {
+      document.getElementById('modalTitle').textContent = 'احجز الكيس الصغير 🛍️';
+      document.getElementById('modalSubtitle').textContent = '5 دراهم - 5 أنواع حلوى + لعبة';
+    }
+    document.getElementById('modalOverlay').classList.add('active');
+  }
+
+  function closeModal() {
+    document.getElementById('modalOverlay').classList.remove('active');
+  }
+
+  function handleOverlayClick(e) {
+    if(e.target === document.getElementById('modalOverlay')) closeModal();
+  }
+
+  function selectColor(c) {
+    selectedColor = c;
+    document.getElementById('colorWhite').classList.toggle('selected', c === 'white');
+    document.getElementById('colorPink').classList.toggle('selected', c === 'pink');
+  }
+
+  function changeQty(delta) {
+    qty = Math.min(5, Math.max(1, qty + delta));
+    document.getElementById('qtyDisplay').textContent = qty;
+  }
+
+  function confirmBooking() {
+    const name = document.getElementById('clientName').value.trim();
+    const phone = document.getElementById('clientPhone').value.trim();
+    const date = document.getElementById('pickupDate').value;
+    if(!name) { alert('يرجى إدخال اسمك'); return; }
+    if(!phone) { alert('يرجى إدخال رقم هاتفك'); return; }
+    if(!date) { alert('يرجى تحديد موعد الاستلام'); return; }
+
+    const productName = selectedProduct === 'big' ? 'الكيس الكبير (10 دراهم)' : 'الكيس الصغير (5 دراهم)';
+    const colorName = selectedColor === 'white' ? '⬜ أبيض' : '🌸 وردي';
+    const price = selectedProduct === 'big' ? 10 * qty : 5 * qty;
+
+    const d = new Date(date);
+    const dateStr = d.toLocaleString('ar-AE', {weekday:'long', year:'numeric', month:'long', day:'numeric', hour:'2-digit', minute:'2-digit'});
+
+    document.getElementById('successDetails').innerHTML =
+      `<div><strong>الاسم:</strong> ${name}</div>
+       <div><strong>الهاتف:</strong> ${phone}</div>
+       <div><strong>المنتج:</strong> ${productName}</div>
+       <div><strong>لون الكيس:</strong> ${colorName}</div>
+       <div><strong>الكمية:</strong> ${qty}</div>
+       <div><strong>الإجمالي:</strong> ${price} دراهم</div>
+       <div><strong>موعد الاستلام:</strong> ${dateStr}</div>`;
+
+    document.getElementById('formView').style.display = 'none';
+    document.getElementById('successView').className = 'success-screen active';
+  }
+</script>
+</body>
+</html>
